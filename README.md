@@ -34,17 +34,29 @@ The Corporate Event Management API is a backend application built using FastAPI 
 
 1. Install dependencies:
 
+   ```bash
    pip install -r requirements.txt
+   ```
 
-2. Configure your PostgreSQL database connection in db.py.
+2. Configure your database connection:
+
+   Create a `.env` file in the project root folder and add:
+
+   ```env
+   DATABASE_URL=postgresql+psycopg2://postgres:YOUR_PASSWORD@localhost:5432/event_management
+   ```
+
+   Replace `YOUR_PASSWORD` with your PostgreSQL password. If your password contains `@`, encode it as `%40`.
 
 3. Start the server:
 
+   ```bash
    python -m uvicorn main:app --reload
+   ```
 
 4. Open Swagger documentation:
 
-   http://127.0.0.1:8000/docs
+   `http://127.0.0.1:8000/docs`
 
 ## Database
 PostgreSQL is used to store events and attendee registrations.
